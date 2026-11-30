@@ -235,3 +235,21 @@
 .home .focus-progress[aria-valuenow="100"] span{background:#6b9876}
 @media(max-width:800px){.home .ocr-demo{justify-self:start}.home .demo-hourglass{justify-self:start}}
 @media(prefers-reduced-motion:reduce){.home .demo-hourglass *, .home .demo-hourglass *::before,.home .demo-hourglass *::after,.home .ocr-demo *, .home .ocr-demo *::before,.home .ocr-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Give Windows desktop browsers more room while preserving the Mac layout. */
+@media (min-width:1100px){
+ .windows-desktop .wrap{width:min(1380px,calc(100% - 72px))}
+ .windows-desktop .hero-art{min-height:540px}
+ .windows-desktop .orbit-one{left:calc(50% - 210px)}
+ .windows-desktop .orbit-two{left:calc(50% - 260px)}
+ .windows-desktop .note-yellow{left:calc(50% - 145px)}
+ .windows-desktop .note-blue{left:calc(50% - 220px)}
+ .windows-desktop .feature{padding:36px}
+ .windows-desktop .feature h3{font-size:25px}
+ .windows-desktop .feature p{font-size:15px}
+ .windows-desktop .demo-card{max-width:440px}
+ .windows-desktop .demo-priority,.windows-desktop .demo-file,.windows-desktop .demo-search,.windows-desktop .demo-reminder{max-width:390px}
+ .windows-desktop .group-demo,.windows-desktop .ocr-demo{max-width:390px}
+ .windows-desktop .demo-hourglass{max-width:390px}
+}
