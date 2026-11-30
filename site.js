@@ -171,4 +171,117 @@
   search?.addEventListener('input', () => {
     document.querySelectorAll('.search-results span').forEach(item => { item.hidden = !item.textContent.includes(search.value.trim()); });
   });
+
+  const focusDemo = document.querySelector('.demo-hourglass');
+  if (focusDemo) {
+    const presets = [...focusDemo.querySelectorAll('[data-focus-minutes]')];
+    const clock = focusDemo.querySelector('.focus-clock');
+    const status = focusDemo.querySelector('.focus-status');
+    const progress = focusDemo.querySelector('.focus-progress');
+    const start = focusDemo.querySelector('.focus-start');
+    const cancel = focusDemo.querySelector('.focus-cancel');
+    let selectedMinutes = 5;
+    let remainingMinutes = selectedMinutes;
+    let ticker = null;
+    const render = () => {
+      const minutes = Math.max(0, Math.floor(remainingMinutes));
+      clock.textContent = `${String(minutes).padStart(2, '0')}:00`;
+      const percent = Math.round(((selectedMinutes - remainingMinutes) / selectedMinutes) * 100);
+      progress.setAttribute('aria-valuenow', String(percent));
+      progress.querySelector('span').style.width = `${percent}%`;
+    };
+    const stop = () => { if (ticker) clearInterval(ticker); ticker = null; };
+    presets.forEach(button => button.addEventListener('click', () => {
+      if (ticker) return;
+      selectedMinutes = Number(button.dataset.focusMinutes);
+      remainingMinutes = selectedMinutes;
+      focusDemo.classList.remove('is-done');
+      presets.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      status.textContent = '选择时间，开始专注';
+      start.textContent = '开始专注';
+      render();
+    }));
+    start.addEventListener('click', () => {
+      if (ticker) return;
+      remainingMinutes = selectedMinutes;
+      render();
+      focusDemo.classList.remove('is-done');
+      focusDemo.style.setProperty('--focus-duration', `${selectedMinutes}s`);
+      focusDemo.classList.remove('is-running');
+      void focusDemo.offsetWidth;
+      focusDemo.classList.add('is-running');
+      status.textContent = `${selectedMinutes} 分钟专注中 · 加速演示`;
+      start.disabled = true;
+      cancel.hidden = false;
+      ticker = setInterval(() => {
+        remainingMinutes -= 1;
+        render();
+        if (remainingMinutes <= 0) {
+          stop();
+          focusDemo.classList.remove('is-running');
+          focusDemo.classList.add('is-done');
+          status.textContent = '时间到 · 专注完成';
+          start.disabled = false;
+          start.textContent = '重新开始';
+          cancel.hidden = true;
+        }
+      }, 1000);
+    });
+    cancel.addEventListener('click', () => {
+      stop();
+      remainingMinutes = selectedMinutes;
+      focusDemo.classList.remove('is-running', 'is-done');
+      status.textContent = '倒计时已取消';
+      start.disabled = false;
+      start.textContent = '重新开始';
+      cancel.hidden = true;
+      render();
+    });
+    render();
+  }
+
+  const ocrDemo = document.querySelector('.ocr-demo');
+  if (ocrDemo) {
+    const image = ocrDemo.querySelector('.ocr-image');
+    const dropzone = ocrDemo.querySelector('.ocr-dropzone');
+    const placeholder = ocrDemo.querySelector('.ocr-placeholder');
+    const result = ocrDemo.querySelector('.ocr-result');
+    const status = ocrDemo.querySelector('.ocr-status');
+    const trigger = ocrDemo.querySelector('.ocr-trigger');
+    let scanTimer = null;
+    const scan = () => {
+      clearTimeout(scanTimer);
+      image.classList.remove('is-scanning');
+      dropzone.classList.remove('is-drop-ready');
+      result.hidden = true;
+      placeholder.hidden = false;
+      status.textContent = '正在本机识别示例图片…';
+      image.classList.add('is-scanning');
+      scanTimer = setTimeout(() => {
+        image.classList.remove('is-scanning');
+        placeholder.hidden = true;
+        result.hidden = false;
+        status.textContent = '识别完成 · 示例文字已贴入便笺';
+        trigger.textContent = '再次演示';
+        dropzone.classList.add('has-result');
+      }, 1250);
+    };
+    image.addEventListener('click', scan);
+    trigger.addEventListener('click', scan);
+    image.addEventListener('dragstart', event => {
+      event.dataTransfer.setData('text/plain', 'stickyloom-ocr-demo');
+      event.dataTransfer.effectAllowed = 'copy';
+    });
+    dropzone.addEventListener('dragover', event => { event.preventDefault(); dropzone.classList.add('is-drop-ready'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('is-drop-ready'));
+    dropzone.addEventListener('drop', event => {
+      event.preventDefault();
+      if (event.dataTransfer.getData('text/plain') === 'stickyloom-ocr-demo') scan();
+      else status.textContent = '拖动示例截图，或点击“识别示例图片”体验';
+    });
+    dropzone.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); scan(); }
+    });
+  }
+
 })();
