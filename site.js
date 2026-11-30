@@ -1,4 +1,6 @@
 (() => {
+  const platform = navigator.userAgentData?.platform || navigator.platform || '';
+  if (/^Win/i.test(platform)) document.documentElement.classList.add('windows-desktop');
   const body = document.body;
   const menu = document.querySelector('.nav-toggle');
   const nav = document.querySelector('#site-nav');
