@@ -170,3 +170,68 @@
 .home .priority-popover button[aria-pressed="true"]::after{content:'✓';margin-left:auto;color:#83775d}
 
 .home .download-grid{grid-template-columns:1fr}
+
+/* Added native features: focused countdown and on-device image text recognition. */
+.home .feature-hourglass{background:#ecebe8}
+.home .feature-ocr{background:#dce9e9}
+.home .demo-hourglass{max-width:350px;background:#fff8e9}
+.home .focus-stage{display:flex;align-items:center;gap:18px;padding:6px 2px 14px}
+.home .focus-glass{width:50px;height:64px;overflow:visible;flex:none}
+.home .glass-frame{fill:none;stroke:#8f755a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.home .sand-top,.home .sand-bottom{fill:#cf8b45;transition:opacity .2s ease}
+.home .sand-top{transform-origin:24px 9px}
+.home .sand-bottom{transform-origin:24px 60px;transform:scaleY(.18)}
+.home .sand-stream{fill:none;stroke:#cf8b45;stroke-width:2.2;stroke-linecap:round;opacity:0}
+.home .demo-hourglass.is-running .sand-top{animation:sand-drain var(--focus-duration,5s) linear forwards}
+.home .demo-hourglass.is-running .sand-bottom{animation:sand-fill var(--focus-duration,5s) linear forwards;transform-origin:24px 60px}
+.home .demo-hourglass.is-running .sand-stream{opacity:1;animation:sand-stream .55s ease-in-out infinite alternate}
+.home .demo-hourglass.is-done .focus-glass{transform:rotate(180deg);transition:transform .55s ease}
+.home .demo-hourglass.is-done .sand-top{transform:scaleY(.08);opacity:.35}
+.home .demo-hourglass.is-done .sand-bottom{transform:scaleY(1)}
+@keyframes sand-drain{to{transform:scaleY(.08);opacity:.35}}
+@keyframes sand-fill{from{transform:scaleY(.18)}to{transform:scaleY(1)}}
+@keyframes sand-stream{from{opacity:.35}to{opacity:1}}
+.home .focus-readout{display:grid;gap:4px}
+.home .focus-clock{font:600 25px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;color:#4c463d;font-variant-numeric:tabular-nums}
+.home .focus-status{min-height:16px;color:#928675;font-size:10px}
+.home .focus-progress{height:6px;margin:0 0 13px;border-radius:9px;background:#eee3d5;overflow:hidden}
+.home .focus-progress span{display:block;width:0;height:100%;border-radius:inherit;background:#c96d27;transition:width .35s ease}
+.home .focus-presets{display:flex;gap:6px}
+.home .focus-presets button{flex:1;min-height:32px;border:1px solid #e4c5ab;border-radius:7px;background:transparent;color:#715c4b;font-size:10px;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.home .focus-presets button:hover{transform:translateY(-1px)}
+.home .focus-presets button[aria-pressed=true]{border-color:#c96d27;background:#f8e7d2}
+.home .focus-actions{display:flex;gap:7px;margin-top:9px}
+.home .focus-actions button{flex:1;min-height:33px;border:0;border-radius:7px;font-size:11px;cursor:pointer;transition:transform .18s,background .18s}
+.home .focus-actions button:active{transform:scale(.98)}
+.home .focus-start{background:#c96d27;color:#fff}
+.home .focus-start:hover{background:#b95d1e}
+.home .focus-cancel{background:#eee8dd;color:#786f61}
+.home .focus-actions button[hidden]{display:none}
+.home .ocr-demo{position:relative;justify-self:end;width:100%;max-width:350px;min-height:220px;padding:18px 16px 38px;border:1px solid #ffffffb0;border-radius:12px;background:#ffffff80;box-shadow:0 12px 30px #52624b12;color:#403f34}
+.home .ocr-demo .demo-card-head{margin-bottom:13px}
+.home .ocr-demo .demo-card-head>span{font-size:10px}
+.home .ocr-flow{display:grid;grid-template-columns:minmax(0,1fr) 17px minmax(0,1fr);align-items:center;gap:6px}
+.home .ocr-image{position:relative;display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;min-height:112px;padding:21px 10px 10px;overflow:hidden;border:1px solid #d4d9cf;border-radius:7px;background:linear-gradient(145deg,#f8efd2,#e4e8dc);color:#586057;text-align:left;font:inherit;font-size:9px;cursor:grab;box-shadow:0 5px 12px #52624b10}
+.home .ocr-image:active{cursor:grabbing}
+.home .ocr-image b{color:#383e39;font-size:12px}
+.home .ocr-image-tag{position:absolute;top:6px;left:8px;color:#8a927f;font-size:8px}
+.home .ocr-scan-line{position:absolute;top:0;left:0;width:100%;height:2px;background:#72a6a2;box-shadow:0 0 8px #72a6a2;opacity:0}
+.home .ocr-image.is-scanning .ocr-scan-line{opacity:1;animation:ocr-sweep 1.2s ease-in-out infinite}
+@keyframes ocr-sweep{from{transform:translateY(0)}to{transform:translateY(110px)}}
+.home .ocr-arrow{color:#98a49c;text-align:center;font-size:15px}
+.home .ocr-dropzone{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:112px;padding:10px;border:1px dashed #adc3bd;border-radius:7px;background:#f5f6ec;transition:background .2s,border-color .2s,transform .2s}
+.home .ocr-dropzone b{margin-bottom:7px;color:#59635c;font-size:10px}
+.home .ocr-dropzone.is-drop-ready{border-color:#719f8d;background:#e6f0e7;transform:scale(1.02)}
+.home .ocr-placeholder{margin:0!important;color:#9ba49b!important;font-size:9px!important;line-height:1.5!important}
+.home .ocr-result{margin:0!important;color:#526257!important;font-size:9px!important;line-height:1.6!important;animation:ocr-insert .38s ease-out both}
+.home .ocr-result[hidden]{display:none}
+.home .ocr-badge{display:inline-block;margin-right:4px;padding:1px 4px;border:1px solid #9cb3a3;border-radius:4px;color:#627a68;font-size:8px;font-weight:700;letter-spacing:.04em}
+@keyframes ocr-insert{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.home .ocr-actions{display:flex;align-items:center;gap:8px;margin-top:11px}
+.home .ocr-trigger{min-height:31px;padding:0 11px;border:0;border-radius:6px;background:#647e70;color:#fff;font-size:10px;white-space:nowrap;cursor:pointer;transition:background .18s,transform .18s}
+.home .ocr-trigger:hover{background:#526d5f;transform:translateY(-1px)}
+.home .ocr-status{min-height:14px;color:#889389;font-size:9px;line-height:1.5}
+.home .ocr-demo .demo-caption{right:11px;bottom:10px}
+.home .focus-progress[aria-valuenow="100"] span{background:#6b9876}
+@media(max-width:800px){.home .ocr-demo{justify-self:start}.home .demo-hourglass{justify-self:start}}
+@media(prefers-reduced-motion:reduce){.home .demo-hourglass *, .home .demo-hourglass *::before,.home .demo-hourglass *::after,.home .ocr-demo *, .home .ocr-demo *::before,.home .ocr-demo *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
